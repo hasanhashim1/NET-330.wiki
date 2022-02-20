@@ -1,0 +1,12 @@
+# Lab 3-3 DHCP Server
+Pools can be created by dragging a 'server' item onto the file map and clicking on it.
+The information in that box prompt must be filled out to create a pool. A minimum amount of information is needed regarding the gateway (start of the address), the start address (what IP addresses are available from the pool), the subnet size (how many users the pool can handle), and the maximum number of users. A /24 subnet, for example, will only have 236 users instead of the 254 you expected, since it takes some IP addresses away when you cut them out of the IP address. An example: if you start with the last octet at 20 and then have a /24 subnet, you will only have 236 users anyway, since the machine takes some away.
+When connected directly to the Core with DHCP enabled, a workstation can be designated. However, this workstation cannot go further through the network without assistance. An 'IP helper-address' needs to be assigned to the DHCP server in order to allow DHCP access to edge switches.
+
+For installation, go to each vlan that you would like traffic to go through, then use IP helper, command below:
+enable config t int vlan (number) ip helper-address (ip of server) 
+When one edge switch is configured for each workstation, you can enable DHCP to automatically assign IP addresses from the pools. Make sure each of your vlans has an assigned IP address if this doesn't work. You won't be able to pull data if your vlans lack IP addresses.
+
+# Lab 4-1: Network in PT
+As with DHCP, DNS configuration will require a similar approach. In the same way that the DHCP server was assigned an IP address (the DNS server translates names into IP addresses), you should assign an IP address to the DNS server. Next, be sure you are on the correct port or vlan. A record can be created by selecting services and DNS, then entering the IP address of the server along with the name. To fully finalize the process, you'll also need to update DHCP see that automatically assigned devices have a DNS address to talk to. Open up the DHCP server again and go into the pools. Manually edit each vlan pool's DNS address to match that of the DNS server you configured before. Save each change, and confirm all pools are pointing towards the DNS before exiting.
+After that, you will need to update all the workstations as they are currently configured with an 'old' version, and thus no dns service. 
